@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILAN 2K26 – Together We Celebrate | DTAG & SEG CMT | CEEF Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060608;
+      --bg-elevated: rgba(18, 15, 11, 0.72);
+      --bg-card-hover: rgba(28, 23, 16, 0.85);
+      --glass-border: rgba(212, 175, 55, 0.24);
+      --glass-border-bright: rgba(255, 241, 184, 0.5);
+      --gold-1: #fff3c4;
+      --gold-2: #d4af37;
+      --gold-3: #997416;
+      --text-main: #f7f4ec;
+      --text-muted: #b5ad98;
+      --radius: 22px;
+      --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(153, 116, 22, 0.12), transparent 44%),
+        radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.08), transparent 48%);
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+    }
+
+    .gold-text {
+      background: linear-gradient(125deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Ambient Floating Gold Particles */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==================== SPLASH SCREEN ==================== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #181308 0%, #050507 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.95s ease, visibility 0.95s ease, transform 0.95s ease;
+    }
+
+    #splash-screen.hidden-splash {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+    }
+
+    .rotating-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--gold-1);
+      border-right-color: var(--gold-2);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.28);
+      animation: spinRing 7s linear infinite;
+    }
+
+    .rotating-ring::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.5);
+      animation: spinRingReverse 13s linear infinite;
+    }
+
+    .rotating-ring::after {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 243, 196, 0.16);
+    }
+
+    .splash-logo {
+      opacity: 0;
+      transform: scale(0.82);
+      animation: logoEntrance 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards, pulseGlow 3.2s ease-in-out infinite 1.5s;
+      padding: 12px;
+    }
+
+    .splash-logo .title {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1.1;
+    }
+
+    .splash-logo .year {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .splash-logo .sub {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .splash-org {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.55s;
+    }
+
+    .enter-btn {
+      padding: 12px 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(153, 116, 22, 0.08));
+      color: var(--gold-1);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.8s;
+    }
+
+    .enter-btn:hover {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #090806;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
+      transform: translateY(-2px);
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinRingReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes logoEntrance {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35)); }
+      50% { filter: drop-shadow(0 0 24px rgba(255, 243, 196, 0.65)); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== MAIN SITE ==================== */
+    #main-site {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    #main-site.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 7, 10, 0.74);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-2);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold-1);
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.32), rgba(10, 9, 7, 0.9));
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-1);
+    }
+
+    /* Glass Card Base */
+    .glass {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 196, 0.14);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 76px 0 44px;
+      text-align: center;
+    }
+
+    .hero-emblem {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      background: radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.24), rgba(10, 9, 7, 0.88));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.22), inset 0 0 18px rgba(212, 175, 55, 0.18);
+      position: relative;
+    }
+
+    .hero-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+    }
+
+    .hero-emblem span:first-child {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-emblem span:last-child {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-1);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+      color: var(--gold-1);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      margin: 0 auto 38px;
+      color: var(--text-muted);
+      font-size: 1.04rem;
+    }
+
+    /* Countdown */
+    .countdown-box {
+      padding: 34px 26px;
+      margin: 0 auto 26px;
+      max-width: 840px;
+      position: relative;
+    }
+
+    .countdown-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 20px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .time-unit {
+      padding: 20px 10px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 243, 196, 0.04) 0%, rgba(0, 0, 0, 0.25) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .time-num {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 700;
+      color: var(--gold-1);
+      line-height: 1.1;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .time-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Event Meta Pills */
+    .event-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 20px;
+      margin-top: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(18, 15, 11, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--gold-1);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* General Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3.4vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Leadership Welcome */
+    .welcome-card {
+      padding: 40px 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-card::before {
+      content: "“";
+      position: absolute;
+      top: -22px;
+      left: 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 7rem;
+      color: rgba(212, 175, 55, 0.14);
+      pointer-events: none;
+    }
+
+    .welcome-quote {
+      font-size: 1.06rem;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .welcome-signoff {
+      color: var(--gold-1);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .welcome-signoff span {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Event Highlights */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .highlight-card {
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+      border-color: var(--glass-border-bright);
+      box-shadow: 0 24px 55px rgba(212, 175, 55, 0.12);
+    }
+
+    .highlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .highlight-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(153, 116, 22, 0.06));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-1);
+    }
+
+    .highlight-card h3 {
+      font-size: 1.15rem;
+      color: var(--gold-1);
+      margin-bottom: 10px;
+    }
+
+    .highlight-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Suspense / To Be Revealed Cards */
+    .mystery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .mystery-card {
+      position: relative;
+      padding: 28px 24px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      animation: subtleBorderGlow 4s ease-in-out infinite;
+    }
+
+    .mystery-card:nth-child(2) { animation-delay: 1s; }
+    .mystery-card:nth-child(3) { animation-delay: 2s; }
+    .mystery-card:nth-child(4) { animation-delay: 3s; }
+
+    @keyframes subtleBorderGlow {
+      0%, 100% {
+        border-color: rgba(212, 175, 55, 0.24);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      }
+      50% {
+        border-color: rgba(212, 175, 55, 0.52);
+        box-shadow: 0 18px 48px rgba(212, 175, 55, 0.14);
+      }
+    }
+
+    .mystery-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .mystery-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .mystery-title {
+      font-size: 1.15rem;
+      color: var(--gold-1);
+    }
+
+    .status-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-1);
+      white-space: nowrap;
+    }
+
+    /* Blurred Placeholder Lines */
+    .blurred-preview {
+      margin: 18px 0;
+      filter: blur(5.5px);
+      opacity: 0.45;
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+    }
+
+    .mystery-card:hover .blurred-preview {
+      filter: blur(4px);
+      opacity: 0.6;
+    }
+
+    .blurred-line {
+      height: 10px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), rgba(255, 243, 196, 0.2));
+      margin-bottom: 10px;
+    }
+
+    .blurred-line.short { width: 65%; }
+    .blurred-line.med { width: 85%; }
+
+    .lock-overlay {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(8, 8, 10, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      z-index: 2;
+    }
+
+    .lock-icon {
+      color: var(--gold-2);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .lock-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Memory Vault Section */
+    .vault-card {
+      padding: 44px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(22, 18, 12, 0.84), rgba(10, 9, 8, 0.9));
+    }
+
+    .vault-icon-ring {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
+      color: var(--gold-1);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
+    }
+
+    .vault-card h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      margin-bottom: 10px;
+    }
+
+    .vault-card p {
+      max-width: 580px;
+      margin: 0 auto 26px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .vault-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-2);
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #090806;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.3);
+      transition: var(--transition);
+    }
+
+    .vault-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.08);
+    }
+
+    .vault-message {
+      max-width: 440px;
+      margin: 0 auto;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(8px);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vault-message.revealed {
+      max-height: 140px;
+      opacity: 1;
+      margin-top: 22px;
+      transform: translateY(0);
+    }
+
+    .vault-message-inner {
+      padding: 14px 22px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(255, 243, 196, 0.45);
+      color: var(--gold-1);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding: 36px 0 44px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .welcome-card {
+        padding: 28px 22px;
+      }
+      .ring-wrapper {
+        width: 205px;
+        height: 205px;
+      }
+    }
+  </style>
+</head>
+<body class="no-scroll">
+
+  <!-- Ambient Floating Gold Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div id="splash-screen" role="dialog" aria-label="MILAN 2K26 Welcome Splash">
+    <div class="ring-wrapper">
+      <div class="rotating-ring"></div>
+      <div class="splash-logo">
+        <span class="title gold-text">MILAN</span>
+        <span class="year gold-text">2K26</span>
+        <span class="sub">Together We Celebrate</span>
+      </div>
+    </div>
+    <p class="splash-org">DTAG &amp; SEG CMT | CEEF Pune</p>
+    <button id="enter-site-btn" class="enter-btn">Enter The Gala</button>
+  </div>
+
+  <!-- ==================== MAIN LANDING PAGE ==================== -->
+  <div id="main-site">
+    <!-- Sticky Header -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-badge">
+          <div class="brand-crest">M26</div>
+          <div class="brand-text-wrap">
+            <span class="brand-title gold-text">MILAN 2K26</span>
+            <span class="brand-sub">DTAG &amp; SEG CMT | CEEF Pune</span>
+          </div>
+        </a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#welcome">Welcome</a></li>
+            <li><a href="#highlights">Highlights</a></li>
+            <li><a href="#reveals">Reveals</a></li>
+            <li><a href="#memory-vault">Memory Vault</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero & Live Countdown -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-emblem" aria-hidden="true">
+            <span class="gold-text">MILAN</span>
+            <span class="gold-text">2K26</span>
+          </div>
+
+          <div class="eyebrow">DTAG &amp; SEG CMT | CEEF Pune • Year-End Gala</div>
+          <h1 class="gold-text">MILAN 2K26</h1>
+          <p class="hero-tagline">Together We Celebrate</p>
+          <p class="hero-subtitle">
+            An unforgettable evening of camaraderie, milestones, music, and magic as we raise a toast to an extraordinary year together.
+          </p>
+
+          <!-- Countdown Timer -->
+          <div class="glass countdown-box">
+            <div class="countdown-label">Countdown to Curtain Rise</div>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="time-unit">
+                <span class="time-num" id="cd-days">00</span>
+                <span class="time-label">Days</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-num" id="cd-hours">00</span>
+                <span class="time-label">Hours</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-num" id="cd-minutes">00</span>
+                <span class="time-label">Minutes</span>
+              </div>
+              <div class="time-unit">
+                <span class="time-num" id="cd-seconds">00</span>
+                <span class="time-label">Seconds</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Details Strip -->
+          <div class="event-meta-strip">
+            <div class="meta-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Friday, 11 December 2026</span>
+            </div>
+            <div class="meta-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>6:00 PM Onwards</span>
+            </div>
+            <div class="meta-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>DTAG &amp; SEG CMT | CEEF Pune</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership Welcome Message -->
+      <section id="welcome" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">A Word From Leadership</span>
+            <h2 class="gold-text">Welcome to MILAN 2K26</h2>
+          </div>
+
+          <div class="glass welcome-card">
+            <p class="welcome-quote">
+              “Every milestone we achieved this year carries the unmistakable signature of your passion, resilience, and collaborative spirit. <strong>MILAN 2K26 – Together We Celebrate</strong> is our moment to pause, step away from our daily sprints, and honor the people who make DTAG &amp; SEG CMT | CEEF Pune truly exceptional. Come ready to reconnect, celebrate our shared victories, and make memories that will carry us into the new year.”
+            </p>
+            <div class="welcome-footer">
+              <div class="welcome-signoff">
+                Leadership Team
+                <span>DTAG &amp; SEG CMT | CEEF Pune</span>
+              </div>
+              <span class="status-pill">MILAN 2K26 Official Gala</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Highlights -->
+      <section id="highlights" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">What Awaits You</span>
+            <h2 class="gold-text">Evening Highlights</h2>
+            <p>Curated experiences crafted to bring energy, laughter, and elegance to our year-end celebration.</p>
+          </div>
+
+          <div class="highlights-grid">
+            <!-- 1. Fun Activities & Team Engagement -->
+            <article class="glass highlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <h3>Fun Activities &amp; Team Engagement</h3>
+              <p>High-energy icebreakers, interactive games, and spirited team challenges designed to spark laughter and friendly rivalry across the floor.</p>
+            </article>
+
+            <!-- 2. Live Entertainment -->
+            <article class="glass highlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <h3>Live Entertainment</h3>
+              <p>Electrifying live performances, captivating stage acts, and curated beats to keep the celebration alive well into the night.</p>
+            </article>
+
+            <!-- 3. Memory Wall & Photography -->
+            <article class="glass highlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <h3>Memory Wall &amp; Photography</h3>
+              <p>Strike your best gala pose at bespoke photo installations and leave your mark on our signature MILAN 2K26 Memory Wall.</p>
+            </article>
+
+            <!-- 4. Gala Dinner -->
+            <article class="glass highlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>
+              </div>
+              <h3>Gala Dinner</h3>
+              <p>Indulge in an exquisite multi-course culinary spread, gourmet delicacies, and celebratory refreshments crafted for a royal evening.</p>
+            </article>
+
+            <!-- 5. Surprise Experiences -->
+            <article class="glass highlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              </div>
+              <h3>Surprise Experiences</h3>
+              <p>Expect the unexpected—exclusive spotlight moments, special giveaways, and unannounced reveals waiting behind the velvet curtain.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Suspense / Classified Details Section -->
+      <section id="reveals" class="reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Classified Intel</span>
+            <h2 class="gold-text">The Mystery Unfolds Soon</h2>
+            <p>Some secrets are worth the wait. Stay tuned as we unlock key gala details closer to December 11.</p>
+          </div>
+
+          <div class="mystery-grid">
+            <!-- Venue -->
+            <div class="glass mystery-card" data-mystery="Venue">
+              <div class="mystery-top">
+                <h3 class="mystery-title">Venue</h3>
+                <span class="status-pill">To Be Revealed</span>
+              </div>
+              <div class="blurred-preview" aria-hidden="true">
+                <div class="blurred-line"></div>
+                <div class="blurred-line med"></div>
+                <div class="blurred-line short"></div>
+              </div>
+              <div class="lock-overlay">
+                <span class="lock-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span class="lock-text">Destination coordinates locked. Dropping soon for Pune attendees.</span>
+              </div>
+            </div>
+
+            <!-- Dress Code -->
+            <div class="glass mystery-card" data-mystery="Dress Code">
+              <div class="mystery-top">
+                <h3 class="mystery-title">Dress Code</h3>
+                <span class="status-pill">Coming Soon</span>
+              </div>
+              <div class="blurred-preview" aria-hidden="true">
+                <div class="blurred-line med"></div>
+                <div class="blurred-line"></div>
+                <div class="blurred-line short"></div>
+              </div>
+              <div class="lock-overlay">
+                <span class="lock-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span class="lock-text">Gala theme &amp; color palette under wraps. Prepare to dress to impress.</span>
+              </div>
+            </div>
+
+            <!-- Event Agenda -->
+            <div class="glass mystery-card" data-mystery="Event Agenda">
+              <div class="mystery-top">
+                <h3 class="mystery-title">Event Agenda</h3>
+                <span class="status-pill">To Be Revealed</span>
+              </div>
+              <div class="blurred-preview" aria-hidden="true">
+                <div class="blurred-line"></div>
+                <div class="blurred-line short"></div>
+                <div class="blurred-line med"></div>
+              </div>
+              <div class="lock-overlay">
+                <span class="lock-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span class="lock-text">Minute-by-minute show flow and spotlight segments unlocking shortly.</span>
+              </div>
+            </div>
+
+            <!-- Event Insights -->
+            <div class="glass mystery-card" data-mystery="Event Insights">
+              <div class="mystery-top">
+                <h3 class="mystery-title">Event Insights</h3>
+                <span class="status-pill">Coming Soon</span>
+              </div>
+              <div class="blurred-preview" aria-hidden="true">
+                <div class="blurred-line med"></div>
+                <div class="blurred-line short"></div>
+                <div class="blurred-line"></div>
+              </div>
+              <div class="lock-overlay">
+                <span class="lock-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span class="lock-text">Travel logistics, entry passes, and insider tips releasing soon.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Memory Vault Section -->
+      <section id="memory-vault" class="reveal">
+        <div class="container">
+          <div class="glass vault-card">
+            <div class="vault-icon-ring" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            </div>
+            <span class="section-kicker">Official Digital Archive</span>
+            <h2 class="gold-text">MILAN 2K26 Memory Vault</h2>
+            <p>
+              Relive the candid laughter, stage highlights, and golden snapshots from our celebration night in one dedicated gallery.
+            </p>
+            <button id="vault-btn" class="vault-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span>Unlock Memory Vault</span>
+            </button>
+            <div id="vault-message" class="vault-message" aria-live="polite">
+              <div class="vault-message-inner">
+                Available after Milan 2K26.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-logo gold-text">MILAN 2K26</div>
+        <p>Together We Celebrate • DTAG &amp; SEG CMT | CEEF Pune</p>
+        <p style="margin-top: 6px; font-size: 0.78rem; opacity: 0.75;">11 December 2026 • 6:00 PM</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Splash Screen Transition
+    const splashScreen = document.getElementById('splash-screen');
+    const mainSite = document.getElementById('main-site');
+    const enterBtn = document.getElementById('enter-site-btn');
+
+    function dismissSplash() {
+      if (splashScreen.classList.contains('hidden-splash')) return;
+      splashScreen.classList.add('hidden-splash');
+      document.body.classList.remove('no-scroll');
+      setTimeout(() => {
+        mainSite.classList.add('visible');
+      }, 250);
+    }
+
+    enterBtn.addEventListener('click', dismissSplash);
+
+    // Auto-transition after 3.8 seconds for seamless flow
+    setTimeout(dismissSplash, 3800);
+
+    // 2. Live Countdown Timer to 11 December 2026 at 6:00 PM IST (+05:30)
+    const targetDate = new Date('2026-12-11T18:00:00+05:30').getTime();
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minutesEl = document.getElementById('cd-minutes');
+    const secondsEl = document.getElementById('cd-seconds');
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Interactive Memory Vault Button
+    const vaultBtn = document.getElementById('vault-btn');
+    const vaultMsg = document.getElementById('vault-message');
+
+    vaultBtn.addEventListener('click', () => {
+      vaultMsg.classList.toggle('revealed');
+    });
+
+    // 4. Subtle Teaser Pulse on Mystery Cards when clicked
+    document.querySelectorAll('.mystery-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.style.borderColor = 'rgba(255, 243, 196, 0.85)';
+        card.style.boxShadow = '0 0 32px rgba(212, 175, 55, 0.35)';
+        setTimeout(() => {
+          card.style.borderColor = '';
+          card.style.boxShadow = '';
+        }, 650);
+      });
+    });
+
+    // 5. Scroll Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 6. Floating Golden Particles Canvas
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class GoldParticle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+        this.size = Math.random() * 2.2 + 0.6;
+        this.speedY = Math.random() * 0.45 + 0.15;
+        this.speedX = (Math.random() - 0.5) * 0.25;
+        this.alpha = Math.random() * 0.55 + 0.15;
+        this.twinkle = Math.random() * 0.02 + 0.005;
+      }
+
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        this.alpha += Math.sin(Date.now() * this.twinkle) * 0.004;
+
+        if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.08, Math.min(0.8, this.alpha));
+        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.2);
+        gradient.addColorStop(0, '#fff3c4');
+        gradient.addColorStop(0.5, '#d4af37');
+        gradient.addColorStop(1, 'transparent');
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    const particleCount = Math.min(75, Math.floor(window.innerWidth / 18));
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new GoldParticle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+  </script>
+</body>
+</html>
